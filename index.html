@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maze Royale 3D - Corrida no Labirinto</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { overflow: hidden; background: #1e293b; color: #fff; }
+    #game-canvas { display: block; width: 100vw; height: 100vh; }
+
+    #join-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; z-index: 20;
+    }
+    .card {
+      background: #1e293b; padding: 2rem; border-radius: 20px; width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5); text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .card h1 { font-size: 1.6rem; margin-bottom: 0.5rem; color: #4ade80; }
+    .card p { font-size: 0.9rem; color: #94a3b8; margin-bottom: 1.2rem; }
+    .card input, .card select {
+      width: 100%; padding: 0.75rem; margin-bottom: 0.9rem; border-radius: 10px;
+      border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 1rem;
+    }
+    .btn {
+      width: 100%; padding: 0.85rem; border: none; border-radius: 12px;
+      background: #22c55e; color: #052e16; font-weight: 800; font-size: 1rem;
+      cursor: pointer; transition: transform 0.1s;
+    }
+    .btn:hover { transform: scale(1.02); background: #4ade80; }
+
+    #hud {
+      position: fixed; top: 16px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; z-index: 10;
+    }
+    .pill {
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px);
+      padding: 10px 18px; border-radius: 999px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.14); pointer-events: auto;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .conn-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #ef4444;
+    }
+    .conn-dot.online { background: #22c55e; }
+
+    #restart-btn {
+      background: #f59e0b; color: #1e1b4b; border: none; padding: 6px 12px;
+      border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+
+    #center-banner {
+      position: fixed; top: 45%; left: 50%; transform: translate(-50%, -50%);
+      font-size: 5rem; font-weight: 900; text-shadow: 0 8px 25px rgba(0,0,0,0.75);
+      color: #facc15; pointer-events: none; z-index: 15; display: none;
+    }
+
+    #podium-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85);
+      display: none; align-items: center; justify-content: center; z-index: 25;
+    }
+    .podium-list { list-style: none; margin: 1.2rem 0; text-align: left; }
+    .podium-list li {
+      background: #0f172a; padding: 0.75rem 1rem; border-radius: 10px;
+      margin-bottom: 0.5rem; font-weight: 700; font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="join-overlay">
+    <div class="card">
+      <h1>Maze Royale 3D</h1>
+      <p>Corra pelo labirinto até o pilar dourado! A corrida começa assim que você entrar.</p>
+      <input id="player-name" type="text" placeholder="Seu nome" maxlength="16" />
+      <input id="room-id" type="text" value="turma-1" placeholder="Código da sala" />
+      <select id="player-color">
+        <option value="#18c938">Verde Vibrante (Padrão)</option>
+        <option value="#ec4899">Rosa Chiclete</option>
+        <option value="#38bdf8">Azul Celeste</option>
+        <option value="#facc15">Amarelo Solar</option>
+        <option value="#a855f7">Roxo Neon</option>
+      </select>
+      <button id="join-btn" class="btn">ENTRAR E CORRER!</button>
+    </div>
+  </div>
+
+  <div id="hud" style="display: none;">
+    <div class="pill">
+      <span id="conn-dot" class="conn-dot"></span>
+      <span id="status-text">Conectando...</span>
+      <button id="restart-btn" title="Gerar novo labirinto e reiniciar">Novo Labirinto</button>
+    </div>
+    <div class="pill" id="winners-hud">Jogadores: 1 | Pódio: 0 / 3</div>
+  </div>
+
+  <div id="center-banner">3</div>
+
+  <div id="podium-overlay">
+    <div class="card">
+      <h1>🏆 Fim da Corrida!</h1>
+      <p>Resultado da rodada:</p>
+      <ul id="podium-list" class="podium-list"></ul>
+      <p style="font-size: 0.8rem;">Nova corrida em instantes...</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
